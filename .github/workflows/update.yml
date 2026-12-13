@@ -1,0 +1,14 @@
+name: Update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump-version:
+    uses: ./.github/workflows/release.yml
+    with:
+      version_mode: minor
+      bump_only: true

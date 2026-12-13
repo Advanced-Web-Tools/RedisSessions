@@ -86,6 +86,8 @@ To force a full rebuild, you can simply delete the `build/.file_cache.json` file
 
 The **Build** workflow checks PHP syntax, builds the ZIP and uploads it as an artifact on pushes and pull requests targeting `main`. It can also be started manually.
 
+Run **Update** on `main` to bump and commit the minor version in the manifest, for example from `1.0.1` to `1.1.0`. The resulting version is available in **Release** using the `manifest` option.
+
 Run **Release** from the **Actions** tab on `main` to publish a GitHub release. Choose the version in the manifest, a version bump, or an explicit version. Use `rerelease` to replace the latest release ZIP with a build of the current branch at that release's version.
 
 ## Enabling Remote Installation (Server-Side)

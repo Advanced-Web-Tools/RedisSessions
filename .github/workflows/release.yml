@@ -3,6 +3,14 @@
 name: Release
 
 on:
+  workflow_call:
+    inputs:
+      version_mode:
+        required: true
+        type: string
+      bump_only:
+        required: true
+        type: boolean
   workflow_dispatch:
     inputs:
       version_mode:
@@ -131,7 +139,20 @@ jobs:
               print(f"prerelease={str(prerelease is not None).lower()}", file=output)
           PY
 
+      - name: Commit the manifest version
+        if: inputs.bump_only
+        env:
+          RELEASE_BRANCH: ${{ github.event.repository.default_branch }}
+          PACKAGE_DIR: ${{ steps.version.outputs.package_dir }}
+          VERSION: ${{ steps.version.outputs.number }}
+        run: |
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "chore: bump package version to $VERSION" -- "./$PACKAGE_DIR/manifest.json"
+          git push origin "HEAD:refs/heads/$RELEASE_BRANCH"
+
       - name: Set up PHP
+        if: ${{ !inputs.bump_only }}
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -140,6 +161,7 @@ jobs:
           coverage: none
 
       - name: Build the release ZIP
+        if: ${{ !inputs.bump_only }}
         env:
           PACKAGE_DIR: ${{ steps.version.outputs.package_dir }}
         run: |
@@ -147,6 +169,7 @@ jobs:
           ./build.sh --no-install
 
       - name: Publish the release
+        if: ${{ !inputs.bump_only }}
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_BRANCH: ${{ github.event.repository.default_branch }}

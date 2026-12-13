@@ -1,5 +1,5 @@
 # RedisSessions
-Change your session handling across the framework, to use Redis instead. Enable it in settings with corresponding options.
+Change your session handling across the framework to use Redis. Redis Sessions is disabled by default. Configure the connection and enable it in settings.
 
 ## Features
 ### User features
@@ -12,6 +12,10 @@ Change your session handling across the framework, to use Redis instead. Enable 
 
 ## Changelog
 
+### Version 1.0.1
+
+1. Redis Sessions is disabled by default on new installations. Upgrades preserve saved settings.
+
 ### Version 1.0.0
 
 1. First release
@@ -19,6 +23,7 @@ Change your session handling across the framework, to use Redis instead. Enable 
 ## Version comaptibiliy
 | Version | minimum AWT version  | maximum AWT version|
 |--|--|--|
+| 1.0.1| 28.0.0  | 29.0.0 |
 | 1.0.0| 28.0.0  | 29.0.0 |
 
 ## Links
