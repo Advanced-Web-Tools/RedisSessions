@@ -1,0 +1,45 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Install package dependencies
+        run: composer install --working-dir=RedisSessions --no-dev --prefer-dist --no-interaction
+
+      - name: Check PHP syntax
+        run: find RedisSessions build/runtime -path RedisSessions/vendor -prune -o -name '*.php' -type f -exec php -l {} +
+
+      - name: Build and verify the package
+        run: |
+          ./build.sh --no-install
+          unzip -tq releases/*.zip
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v6
+        with:
+          name: RedisSessions
+          path: releases/*.zip
+          if-no-files-found: error
